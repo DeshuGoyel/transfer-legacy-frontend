@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:spa": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "test:smoke": "cucumber-js --config cucumber.config.cjs --tags @smoke",

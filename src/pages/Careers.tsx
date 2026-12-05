@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import Card from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
+import SEO from '../components/seo/SEO';
 import toast from 'react-hot-toast';
 
 const fadeUp = (delay = 0) => ({
@@ -115,7 +116,12 @@ export default function Careers() {
 
   return (
     <div className="min-h-screen bg-page text-primary pt-6 pb-24 selection:bg-brand-primary/30">
-      <main className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-12">
+      <SEO
+        title="Careers | Transfer Legacy"
+        description="Join Transfer Legacy to build zero-knowledge digital inheritance infrastructure, applied cryptography, and sovereign estate planning tools."
+        canonicalUrl="https://transferlegacy.com/careers"
+      />
+      <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-12">
         
         {/* ── Page Header ── */}
         <motion.header {...fadeUp(0)} className="text-center space-y-4 max-w-3xl mx-auto pt-8">
@@ -219,7 +225,7 @@ export default function Careers() {
           </div>
         </motion.section>
 
-      </main>
+      </div>
 
       {/* ── Job Application Modal ── */}
       <AnimatePresence>

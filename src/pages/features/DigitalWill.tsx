@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import SimulationCard from '../../components/ui/SimulationCard';
+import { cn } from '../../utils/cn';
 import { SEO } from '../../components/seo/SEO';
 
 interface Asset {
