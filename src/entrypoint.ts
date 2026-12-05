@@ -117,7 +117,16 @@ export default {
     const cleanPath = url.pathname.replace(/\/$/, '') || '/';
 
     try {
-      // 1. Try to serve static file from ASSETS binding
+      // 1. For extensionless routes without trailing slash, fetch <path>/ directly to avoid Cloudflare Assets 307 directory redirect
+      if (url.pathname !== '/' && !url.pathname.endsWith('/') && !url.pathname.includes('.')) {
+        const dirReq = new Request(new URL(`${url.pathname}/`, request.url).toString(), request);
+        const dirRes = await env.ASSETS.fetch(dirReq);
+        if (dirRes.status === 200) {
+          return withCacheHeaders(dirRes, '/');
+        }
+      }
+
+      // 2. Try to serve static file from ASSETS binding
       const response = await env.ASSETS.fetch(request);
       if (response.status !== 404) {
         return withCacheHeaders(response, url.pathname);
