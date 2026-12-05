@@ -57,8 +57,8 @@ async function run() {
       const { html, helmet } = await render(route);
       let pageHtml = injectRouteHead(template, helmet);
       pageHtml = pageHtml.replace(
-        /<div id="root">[\s\S]*?<\/div>\s*<script type="module"/i,
-        `<div id="root">${html}</div>\n    <script type="module"`
+        /<div id="root">[\s\S]*?<\/div>\s*<\/body>/i,
+        `<div id="root">${html}</div>\n  </body>`
       );
 
       const outPath =

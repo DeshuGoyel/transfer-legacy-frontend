@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 
 export interface HrefLangAlternate {
   lang: string;
@@ -32,13 +33,12 @@ export function SEO({
   publishedTime,
   hreflangs = []
 }: SEOProps) {
+  const { pathname } = useLocation();
   // Normalize canonical URL: prioritize canonicalUrl, fallback to canonical, or clean path without query/hash
   let targetCanonical = canonicalUrl || canonical;
-  if (!targetCanonical && typeof window !== 'undefined') {
-    targetCanonical = window.location.origin + window.location.pathname;
-  }
   if (!targetCanonical) {
-    targetCanonical = "https://transferlegacy.com/";
+    const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
+    targetCanonical = `https://transferlegacy.com${cleanPath}`;
   }
 
   const schemaString = typeof schema === 'object' ? JSON.stringify(schema) : schema;

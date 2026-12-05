@@ -5,7 +5,7 @@ main = "src/entrypoint.ts"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-not_found_handling = "single-page-application"
+not_found_handling = "none"
 
 [observability]
 enabled = false
