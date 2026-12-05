@@ -4,6 +4,7 @@ import SEO from '../../components/seo/SEO';
 import { BookOpen, Globe2, ShieldCheck, Scale, Calculator, ArrowRight, Zap, Target, Database, Code } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Button from '../../components/ui/Button';
+import Card from '../../components/ui/Card';
 
 const ResourcesHub = () => {
   const resourceCategories = [

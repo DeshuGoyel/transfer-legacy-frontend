@@ -5,12 +5,19 @@ import { ThemeProvider } from 'next-themes'
 import App from './App.tsx'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const rootEl = document.getElementById('root')!;
+const tree = (
   <React.StrictMode>
     <HelmetProvider>
       <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
         <App />
       </ThemeProvider>
     </HelmetProvider>
-  </React.StrictMode>,
-)
+  </React.StrictMode>
+);
+
+if (rootEl.hasChildNodes() && !rootEl.querySelector('.app-preloader')) {
+  ReactDOM.hydrateRoot(rootEl, tree);
+} else {
+  ReactDOM.createRoot(rootEl).render(tree);
+}

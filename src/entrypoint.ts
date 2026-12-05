@@ -38,9 +38,11 @@ const VALID_STATIC_ROUTES = new Set([
   '/resources/guides',
   '/resources/faq',
   '/resources/blog',
+  '/blog',
   '/resources/whitepaper',
   '/whitepaper',
   '/legal-templates',
+  '/careers',
   '/tools/compare',
   '/tools/roi-calculator',
   '/tools/planner',
@@ -62,6 +64,10 @@ const VALID_STATIC_ROUTES = new Set([
   '/transfer-legacy-vs-dglegacy',
   '/transfer-legacy-vs-inheriti',
   '/transfer-legacy-vs-traditional-wills',
+  '/transfer-legacy-vs-casa',
+  '/transfer-legacy-vs-unchained',
+  '/transfer-legacy-vs-1password',
+  '/best-crypto-inheritance-services',
   '/crypto-inheritance-india',
   '/digital-will-india',
   '/crypto-inheritance-usa',
@@ -122,6 +128,8 @@ export default {
 
     const isValid = 
       VALID_STATIC_ROUTES.has(cleanPath) || 
+      cleanPath.startsWith('/blog/') ||
+      cleanPath.startsWith('/resources/blog/') ||
       cleanPath.startsWith('/ops') || 
       cleanPath.startsWith('/assets/');
 

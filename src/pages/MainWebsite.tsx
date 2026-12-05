@@ -13,6 +13,7 @@ import { cn } from '../utils/cn';
 import { useVaultAutoLock } from '../hooks/useVaultAutoLock';
 import CookieConsentBanner from '../components/common/CookieConsentBanner';
 import NotificationPrompt from '../components/common/NotificationPrompt';
+import SEO from '../components/seo/SEO';
 
 // Eager or lazy app routes
 const Dashboard = lazy(() => import('../pages/Dashboard'));
@@ -121,6 +122,8 @@ const PUBLIC_ROUTES = new Set(['/', '/login', '/onboarding', '/contact', '/conta
 // Dashboard/app routes - use normal system cursor
 const APP_ROUTE_PREFIXES = ['/dashboard', '/assets', '/allocations', '/guardians', '/heirs', '/ai-planner', '/trust', '/instructions', '/settings', '/checkin', '/check-in', '/capsules', '/obituary', '/passport', '/identity', '/developer', '/activity', '/analytics', '/reports', '/security-center'];
 
+const AUTH_NOINDEX_ROUTES = new Set(['/login', '/onboarding', '/forgot-password', '/reset-password']);
+
 function RouteFallback() {
   return (
     <div className="min-h-[50vh] flex items-center justify-center">
@@ -135,6 +138,7 @@ function AppLayout() {
   const isPublicPage = PUBLIC_ROUTES.has(location.pathname);
   const isAppPage = APP_ROUTE_PREFIXES.some(p => location.pathname.startsWith(p));
   const isOpsPage = location.pathname.startsWith('/ops');
+  const isNoindexRoute = isAppPage || isOpsPage || AUTH_NOINDEX_ROUTES.has(location.pathname);
   const showLandingNavbar = !isAppPage && !isOpsPage && location.pathname !== '/login' && location.pathname !== '/onboarding';
 
   // Sidebar is always 240px - collapsed changes offset to 0
@@ -142,6 +146,13 @@ function AppLayout() {
 
   return (
     <div className={cn("relative z-10 min-h-screen flex flex-col", isAppPage ? "pt-14" : "")}>
+      {isNoindexRoute && (
+        <SEO
+          title="Transfer Legacy | Secure Vault"
+          description="Private zero-knowledge digital inheritance vault."
+          noindex={true}
+        />
+      )}
       {isAppPage && <Navbar />}
       {isAppPage && <Sidebar />}
       {showLandingNavbar && <Navbar variant="marketing" />}
